@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- CRITICAL FOR iPHONE: Prevents zoom and enables native app feel -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="C82 Terminal">
+    <title>Council 82 - Tactical Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 9999;
+            position: absolute;
+            pointer-events: none;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(34,197,94,0.1) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0.1;
+            animation: scanline 6s linear infinite;
+        }
+        @keyframes scanline {
+            0% { top: -100px; }
+            100% { top: 100%; }
+        }
+        .btn-tactical {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            color: #22c55e;
+            transition: all 0.2s;
+        }
+        .btn-tactical:hover, .btn-tactical.active {
+            background: #22c55e;
+            color: #000;
+            box-shadow: 0 0 10px #22c55e;
+        }
+        .card-border {
+            border-left: 4px solid #22c55e;
+            background: rgba(255,255,255,0.05);
+        }
+        .role-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background: #22c55e;
+            color: #000;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+        .red-alert {
+            border-left: 4px solid #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e; 
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden relative">
+    <div class="scanline"></div>
+
+    <!-- Header -->
+    <header class="border-b border-green-800 p-4 bg-black flex justify-between items-center z-10">
+        <div>
+            <h1 class="text-2xl font-bold text-green-500 tracking-widest">COUNCIL 82</h1>
+            <p class="text-xs text-gray-400">SARAWAK TACTICAL BIBLE // 2026 DEPLOYMENT</p>
+        </div>
+        <div class="text-right">
+            <p class="text-sm text-green-500 flex items-center justify-end gap-2">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                MY_919 GHOST NET ONLINE
+            </p>
+            <p class="text-xs text-gray-500">AES-256 GCM SECURED</p>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="flex flex-1 overflow-hidden z-10 flex-col md:flex-row">
+        
+        <!-- Navigation Menu -->
+        <nav class="md:w-64 border-r border-green-800 bg-black/80 p-4 flex flex-col gap-3 overflow-y-auto border-b md:border-b-0">
+            <button class="btn-tactical active p-3 text-left uppercase text-sm tracking-wider font-bold" onclick="showTab('covenant')">[01] The Covenant</button>
+            <button class="btn-tactical p-3 text-left uppercase text-sm tracking-wider font-bold" onclick="showTab('specialists')">[02] The 7 Specialists</button>
+            <button class="btn-tactical p-3 text-left uppercase text-sm tracking-wider font-bold" onclick="showTab('mesh')">[03] Ghost Net / ATAK</button>
+            <button class="btn-tactical p-3 text-left uppercase text-sm tracking-wider font-bold" onclick="showTab('sops')">[04] Critical SOPs</button>
+            <button class="btn-tactical p-3 text-left uppercase text-sm tracking-wider font-bold text-red-500 border-red-500 hover:bg-red-500 hover:text-black hover:shadow-[0_0_10px_#ef4444]" onclick="showTab('emergency')">[!] Emergency 9-Line</button>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="flex-1 p-6 overflow-y-auto bg-[#0f1110]">
+            
+            <!-- Tab: Covenant -->
+            <div id="tab-covenant" class="tab-content block">
+                <h2 class="text-3xl text-green-500 mb-6 border-b border-green-800 pb-2">THE SARAWAK COVENANT</h2>
+                <div class="card-border p-6 mb-6">
+                    <p class="text-xl italic text-gray-300 leading-relaxed mb-4">
+                        "I am a shadow on the logging trails, a node in the 915 MHz mesh. I swear my loyalty to the Council 82 and the safety of the fleet."
+                    </p>
+                    <p class="text-xl italic text-gray-300 leading-relaxed mb-4">
+                        "Whether I lead, scout, or anchor, my mission remains: No signal lost, no rig left behind."
+                    </p>
+                    <p class="text-xl italic text-gray-300 leading-relaxed font-bold text-green-400">
+                        "By the peaks of the land and the spirit of the Ulu, I drive for the survival of the cell. By Mud, By Blood, By Steel. We are the 82."
+                    </p>
+                </div>
+                
+                <h3 class="text-xl text-green-500 mb-3 mt-8">CORE PHILOSOPHY</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-black/50 p-4 border border-green-900 rounded">
+                        <h4 class="font-bold text-green-400 mb-2">The "Whole Unit" Rule</h4>
+                        <p class="text-sm text-gray-400">If the Pathfinder gets a puncture, the Overseer doesn't just wait; the Recovery and the Mechanic are already moving. We do not move until the unit is 7/7.</p>
+                    </div>
+                    <div class="bg-black/50 p-4 border border-green-900 rounded">
+                        <h4 class="font-bold text-green-400 mb-2">Trust in the Tech</h4>
+                        <p class="text-sm text-gray-400">The Covenant requires every member to trust the 915 MHz Mesh. If the ATAK screen says "Turn Left," you turn left. No arguments in the heat of a mission.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Specialists -->
+            <div id="tab-specialists" class="tab-content hidden">
+                <h2 class="text-3xl text-green-500 mb-6 border-b border-green-800 pb-2">THE 7 SPECIALISTS</h2>
+                
+                <div class="space-y-4">
+                    <!-- Specialist Items -->
+                    <div class="card-border p-4 flex items-start">
+                        <div class="role-icon">OVS</div>
+                        <div>
+                            <h3 class="text-lg font-bold text-green-400">THE OVERSEER (Command & Control)</h3>
+                            <p class="text-sm text-gray-400 mt-1">Strategic Lead. Solely responsible for the Master ATAK Tablet. Monitors Blue Force Tracking (BFT). Issues the final "Go/No-Go" for high-risk maneuvers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-border p-4 flex items-start">
+                        <div class="role-icon">PTH</div>
+                        <div>
+                            <h3 class="text-lg font-bold text-green-400">THE PATHFINDER (Recon & UAV)</h3>
+                            <p class="text-sm text-gray-400 mt-1">Forward Scouting (1-2km ahead). Operates the Visual Drone for structural bridge checks. Marks "Green Diamonds" or "Red Triangles" on the Mesh.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-border p-4 flex items-start">
+                        <div class="role-icon text-black" style="background:#eab308;">REC</div>
+                        <div>
+                            <h3 class="text-lg font-bold text-yellow-500">THE RECOVERY (Logistics & Extraction)</h3>
+                            <p class="text-sm text-gray-400 mt-1">Mechanical Momentum. Directs all winching operations. Manages the Mobile Generator to bulk-charge EcoFlow units. Implements the 30/60 Winch Protocol.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-border p-4 flex items-start">
+                        <div class="role-icon text-black" style="background:#ef4444;">MED</div>
+                        <div>
+                            <h3 class="text-lg font-bold text-red-500">THE MEDIC (Life Support)</h3>
+                            <p class="text-sm text-gray-400 mt-1">Trauma Intervention. Maintains 2°C–8°C Cold-Chain for life-saving meds. Holds the "Red Light Authority" to stop the fleet. Monitors hydration and vitals.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-border p-4 flex items-start">
+                        <div class="role-icon">ARM</div>
+                        <div>
+                            <h3 class="text-lg font-bold text-green-400">THE ARMY (Defense & Security)</h3>
+                            <p class="text-sm text-gray-400 mt-1">Perimeter Integrity. Directs the Defensive Box (Laager). Manages the High-Ground Sentry rotation and controls the 50k-Lumen blinding light array.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-border p-4 flex items-start">
+                        <div class="role-icon">HNT</div>
+                        <div>
+                            <h3 class="text-lg font-bold text-green-400">THE HUNTER (Analog Nav & Survival)</h3>
+                            <p class="text-sm text-gray-400 mt-1">Terrain Intel. Leads if the Digital Mesh fails using Topo-Maps and Dead Reckoning. Identifies "Ghost Trails" and safe, flowing water sources.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-border p-4 flex items-start">
+                        <div class="role-icon text-black" style="background:#a8a29e;">MEC</div>
+                        <div>
+                            <h3 class="text-lg font-bold text-stone-400">THE MECHANIC (Fleet Engineering)</h3>
+                            <p class="text-sm text-gray-400 mt-1">Technical Integrity. Executes emergency welding and "Besi Hacks" using Milwaukee M12 tools. Performs 360-degree checks at every Alpha-Stop.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Mesh -->
+            <div id="tab-mesh" class="tab-content hidden">
+                <h2 class="text-3xl text-green-500 mb-6 border-b border-green-800 pb-2">CIV-ATAK & GHOST NET</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-black/50 p-5 border border-green-900">
+                        <h3 class="text-green-400 font-bold mb-3 border-b border-green-900 pb-2">915 MHz MESHTASTIC SETTINGS</h3>
+                        <ul class="text-sm text-gray-400 space-y-2">
+                            <li><strong class="text-green-500">FREQ:</strong> 919 MHz (Malaysia Sub-band)</li>
+                            <li><strong class="text-green-500">CHANNEL:</strong> C82_GHOST (Hidden)</li>
+                            <li><strong class="text-green-500">ENCRYPTION:</strong> AES-256 GCM</li>
+                            <li><strong class="text-green-500">MODULATION:</strong> Long-Fast (Standard) / Very Long-Slow (Blackout)</li>
+                            <li><strong class="text-green-500">HARDWARE:</strong> RAK WisBlock (Always On via 12V Step-down)</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-black/50 p-5 border border-green-900">
+                        <h3 class="text-green-400 font-bold mb-3 border-b border-green-900 pb-2">ATAK DIGITAL MARKERS</h3>
+                        <ul class="text-sm text-gray-400 space-y-3">
+                            <li class="flex items-center gap-2"><span class="w-3 h-3 bg-green-500 rotate-45 inline-block"></span> <strong>GREEN DIAMOND:</strong> Route Clear / Bridge Safe</li>
+                            <li class="flex items-center gap-2"><span class="w-0 h-0 border-l-[6px] border-r-[6px] border-b-[10px] border-l-transparent border-r-transparent border-b-red-500 inline-block"></span> <strong>RED TRIANGLE:</strong> Hazard / Landslide / Threat</li>
+                            <li class="flex items-center gap-2"><span class="w-3 h-3 bg-yellow-500 rounded-full inline-block"></span> <strong>YELLOW CIRCLE:</strong> Point of Interest / Water Source</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-border p-5">
+                    <h3 class="text-green-400 font-bold mb-2">DRONE-BORNE REPEATER (DBR)</h3>
+                    <p class="text-sm text-gray-400 mb-2">When fleet enters a deep ravine without LoS to Serapi/Singai repeaters, Pathfinder launches UAV with RAK Node payload to 100-150m.</p>
+                    <p class="text-sm text-gray-400">Acts as an "Aerial Bridge" for burst transmissions of Medevac/ATAK data packages.</p>
+                </div>
+            </div>
+
+            <!-- Tab: SOPs -->
+            <div id="tab-sops" class="tab-content hidden">
+                <h2 class="text-3xl text-green-500 mb-6 border-b border-green-800 pb-2">CRITICAL SOPs</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl text-green-400 font-bold mb-2">THE LAAGER FORMATION (DEFENSIVE BOX)</h3>
+                        <p class="text-sm text-gray-400 mb-2">7 rigs form a tight box at 45-degree angles. Engines face outward. Soft sides protected. Interior reserved for Medic station and Mechanic repairs.</p>
+                        <p class="text-sm text-gray-400"><strong>Photonic Defense:</strong> All 50k-lumen light bars wired to Army's Master Kill Switch for instant night-vision destruction of intruders.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl text-green-400 font-bold mb-2">30/60 WINCH PROTOCOL</h3>
+                        <p class="text-sm text-gray-400 mb-2">Digital dash timer enforced to prevent motor meltdown and synthetic rope fiber degradation.</p>
+                        <ul class="text-sm text-gray-400 list-disc list-inside">
+                            <li><strong>30 Seconds ON:</strong> Maximum continuous pull.</li>
+                            <li><strong>60 Seconds OFF:</strong> Minimum cooling. Mechanic checks anchor, driver revs engine to 2000 RPM for alternator recovery.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl text-green-400 font-bold mb-2">THE KINETIC FUEL PENALTY (SIPHON TAX)</h3>
+                        <p class="text-sm text-gray-400 mb-2">For every 15 minutes of active winch time, the recovered rig owes <strong>5 Liters of fuel</strong> to the Recovery Rig's main tank at the next Alpha-Stop. Enforces Mechanical Sympathy.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl text-green-400 font-bold mb-2">THE 82-HOUR RULE & COLD CHAIN</h3>
+                        <p class="text-sm text-gray-400">Missions are planned for 82 hours autonomous. Medic's 12V fridge (Alpicool/Dometic) powered by EcoFlow River 3 Max MUST maintain 2°C–8°C for Adrenaline and anti-venom.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Emergency -->
+            <div id="tab-emergency" class="tab-content hidden">
+                <h2 class="text-3xl text-red-500 mb-6 border-b border-red-800 pb-2 font-bold">[!] EMERGENCY PROTOCOLS</h2>
+                
+                <div class="red-alert p-6 mb-6">
+                    <h3 class="text-xl font-bold text-red-500 mb-2">THE "RED LIGHT" AUTHORITY</h3>
+                    <p class="text-gray-300">The Medic has the absolute authority to "Red Light" a mission. If a specialist is critically fatigued or injured, the rig stops. The Overseer CANNOT override this. <strong>We protect the Blood before the Steel.</strong></p>
+                </div>
+
+                <div class="bg-black p-6 border border-red-900 rounded">
+                    <h3 class="text-lg font-bold text-red-500 mb-4">9-LINE MEDEVAC FORMAT (Send via Ghost Net)</h3>
+                    <ol class="text-sm text-gray-300 space-y-2 list-decimal list-inside font-mono">
+                        <li>Location of pickup site (ATAK Coordinates)</li>
+                        <li>Radio frequency / Call sign (HAM / Ghost)</li>
+                        <li>Number of patients by precedence (Urgent/Priority)</li>
+                        <li>Special equipment required (Hoist/Ventilator)</li>
+                        <li>Number of patients by type (Litter/Ambulatory)</li>
+                        <li>Security at pickup site (No enemy/Possible/Hot)</li>
+                        <li>Method of marking pickup site (Smoke/Strobe)</li>
+                        <li>Patient nationality and status</li>
+                        <li>NBC Contamination (N/A) / Terrain details</li>
+                    </ol>
+                </div>
+
+                <div class="mt-6 p-4 border border-yellow-600 bg-yellow-900/20 text-yellow-500">
+                    <h3 class="font-bold mb-1">DATA DESTRUCTION (THE "BURN" SOP)</h3>
+                    <p class="text-sm">If a rig is immobilized and abandoned: Factory Reset the ATAK Tablet. Remove SD Card from Mesh Node. Sanitize all Council markings to prevent tracking to the Backbone.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Remove active state from all buttons
+            document.querySelectorAll('.btn-tactical').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('block');
+            
+            // Add active state to clicked button
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- PWA / OFFLINE CAPABILITY FOR iPHONE & ANDROID ---
+        
+        // 1. Prevent iOS Safari "Bouncing" effect to feel like a real app
+        document.body.addEventListener('touchmove', function(e) {
+            if (e.target.closest('.overflow-y-auto')) return; 
+            e.preventDefault(); 
+        }, { passive: false });
+
+        // 2. The "Ghost Cache" (Service Worker) for 100% Offline Mode
+        if ('serviceWorker' in navigator) {
+            // We use an inline blob so you only need this ONE single HTML file
+            const swCode = `
+                const CACHE_NAME = 'c82-tactical-v1';
+                self.addEventListener('install', event => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME).then(cache => {
+                            // Cache this exact file to the phone's hard drive
+                            return cache.addAll([location.href.split('#')[0]]);
+                        })
+                    );
+                    self.skipWaiting();
+                });
+                self.addEventListener('activate', event => {
+                    event.waitUntil(self.clients.claim());
+                });
+                self.addEventListener('fetch', event => {
+                    // Always try to load from the offline cache first
+                    event.respondWith(
+                        caches.match(event.request).then(response => {
+                            return response || fetch(event.request).catch(() => caches.match(location.href.split('#')[0]));
+                        })
+                    );
+                });
+            `;
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            
+            navigator.serviceWorker.register(swUrl)
+                .then(reg => console.log('C82 Ghost Net Offline Cache Active'))
+                .catch(err => console.error('Offline Cache Failed', err));
+        }
+    </script>
+</body>
+</html>
